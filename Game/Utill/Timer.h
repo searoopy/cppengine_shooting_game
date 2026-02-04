@@ -6,9 +6,6 @@ class Timer
 
 public:
 	Timer(float targetTime = 1.0f);
-	~Timer();
-
-
 	void Tick(float deltaTime);
 
 

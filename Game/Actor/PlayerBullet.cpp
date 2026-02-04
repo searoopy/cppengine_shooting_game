@@ -36,5 +36,7 @@ void PlayerBullet::Tick(float deltaTime)
 
 	//위치 갱신.
 	SetPosition(newPos);
+
+
 	
 }

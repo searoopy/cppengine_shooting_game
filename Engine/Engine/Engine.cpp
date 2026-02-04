@@ -28,6 +28,9 @@ namespace wanted
 
 		Utill::TurnOffCursor();
 
+
+		Utill::SetRandomSeed();
+
 	}
 
 

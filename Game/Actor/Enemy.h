@@ -2,7 +2,7 @@
 
 #include "Actor/Actor.h"
 #include "Actor/Enemy.h"
-
+#include "Utill/Timer.h"
 
 using namespace wanted;
 
@@ -23,7 +23,11 @@ public:
 	~Enemy();
 
 
-	virtual void Tick(float deltaTime);
+	virtual void Tick(float deltaTime) override;
+
+
+	//데미지 받았을때 함수.
+	void OnDamaged();
 
 private:
 
@@ -34,7 +38,8 @@ private:
 	float moveSpeed = 5.0f;
 
 
-	// todo: 발사 타이머.
+	//: 발사 타이머.
+	Timer timer;
 
 };
 

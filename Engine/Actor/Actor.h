@@ -36,6 +36,7 @@ namespace wanted
 		//
 		void QuitGame();
 	
+		bool TestIntersect(const Actor* const other);
 
 		//위치 변경 및 읽기 함수.
 		void SetPosition(const Vector2& newPosition);

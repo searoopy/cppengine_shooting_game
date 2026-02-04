@@ -12,6 +12,9 @@ Player::Player()
 	int xPosition = (Engine::Get().GetWidth() / 2) - (width / 2);
 	int yPosition = Engine::Get().GetHeight() - 2;
 	SetPosition(Vector2(xPosition, yPosition));
+
+
+	timer.SetTargetTime(fireInterval);
 }
 
 Player::~Player()
@@ -31,7 +34,10 @@ void Player::Tick(float deltaTime)
 
 
 	//경과 시간 업뎃.
-	elapsedTime += deltaTime;
+
+
+	timer.Tick(deltaTime);
+	//elapsedTime += deltaTime;
 
 
 
@@ -100,8 +106,8 @@ void Player::MoveLeft()
 
 void Player::Fire()
 {
-
-	elapsedTime = 0.0f;
+	timer.Reset();
+	//elapsedTime = 0.0f;
 
 	Vector2 bulletPos(position.x + int(width/2) -1 , position.y);
 
@@ -122,5 +128,5 @@ void Player::FireInterval()
 
 bool Player::CanShot()
 {
-	return elapsedTime >= fireInterval;
+	return timer.IsTimeOut();
 }

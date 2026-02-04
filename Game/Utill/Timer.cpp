@@ -5,9 +5,6 @@ Timer::Timer(float targetTime)
 {
 }
 
-Timer::~Timer()
-{
-}
 
 void Timer::Reset()
 {
